@@ -18,10 +18,11 @@
   },
   "scripts": {
     "docs": "typedoc",
-    "build": "tsdown src/index.ts --format cjs,esm --dts --clean",
+    "build": "tsdown src/index.ts --format cjs,esm --dts --clean --ts-config tsconfig.build.json",
     "prepublishOnly": "npm run build",
-    "lint": "biome check",
-    "validate": "tsc --noEmit --project tsconfig.test.json"
+    "lint": "oxlint",
+    "format": "oxfmt --write",
+    "validate": "tsc --noEmit"
   },
   "files": [
     "dist"
@@ -38,11 +39,14 @@
   },
   "homepage": "https://github.com/luolapeikko/cache-types#readme",
   "devDependencies": {
-    "@biomejs/biome": "^2.4.4",
-    "@types/node": "^25.3.2",
-    "tsdown": "^0.23.0",
-    "typedoc": "^0.28.17",
-    "typescript": "^5.9.3"
+    "@types/node": "^25.9.13",
+    "lefthook": "^2.3.3",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "tsdown": "^0.23.11",
+    "tsrs": "^7.1.0",
+    "typedoc": "npm:typedoc-ts7",
+    "typescript": "^7.1.2"
   },
-  "packageManager": "pnpm@12.4.2+sha512.08adc6613180275c7c9edada39dcf08c9c61ad4e7eaf330a4f3461f102b0f907423454d117f98e72d47fef0616070644d7bffc973a6a57f5090a6d7c368b07c9"
+  "packageManager": "pnpm@12.30.1+sha512.d097715d3b7b03933428fe0674dbcebd8feba73d08a05d9e0280138846b4aefecf56d8bf809fca0cd7e7362f28e16cb5fdd5fcd9effd5b44269da9895d4ac7a9"
 }
